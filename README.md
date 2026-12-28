@@ -1,6 +1,6 @@
 # Unslop UI
 
-This is my personal adaptation of [0x-70da’s `unslop-ui` skill](https://github.com/0x-70da/agent-skills/tree/main/skills/unslop-ui), based on @gkurttech’s *How to unslop your UI* series.
+This is my personal adaptation of @gkurttech’s *How to unslop your UI* video series on X. It also incorporates some details from [0x-70da’s `unslop-ui` skill](https://github.com/0x-70da/agent-skills/tree/main/skills/unslop-ui).
 
 I wanted agents to apply the [40 design checks](skills/unslop-ui/SKILL.md) **from the first UI request**, without a slash command or a separate cleanup pass. The installer adds them to the agent’s startup instructions. They cover desktop web, mobile web, and mobile apps without prescribing a visual style.
 
