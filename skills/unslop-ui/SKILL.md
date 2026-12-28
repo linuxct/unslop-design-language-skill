@@ -5,54 +5,82 @@ description: Required for every UI task on desktop web, mobile web, and native o
 
 # UI design requirements
 
-These are standing requirements for desktop web, mobile web, and mobile apps. Apply them automatically from the first design decision through implementation and review, including follow-up changes. Never wait for a cleanup request or a command. For mixed tasks, apply them only to the UI. Skip them entirely for work with no UI impact.
+Apply these standing requirements automatically from the first design decision through implementation, review, and follow-up changes. Never wait for a cleanup request. Apply them only to the UI portion of a task.
 
-Make it easy to tell what matters, what will happen next, and what just happened. Keep the product recognizable. A dense trading table and an illustrated storybook can both pass.
+Keep the product recognizable. A dense trading table and an illustrated storybook can both pass. Preserve the brief, brand, platform conventions, required wording, consent, warnings, accessibility, and recovery paths. Don't impose a palette, typeface, density, shape, or motion style.
 
 ## Start with the task
 
-- Identify the screen, the user's goal, and the information they need at the point of decision. On a browsing or reading surface, the content may be the goal. Don't invent a call to action.
-- Inspect the existing screen and a nearby flow. Reuse the product's components, vocabulary, visual hierarchy, and interaction conventions. For new work, follow the brief and the target platform. These rules prescribe no palette, typeface, spacing scale, density, shape, or motion style.
-- Respect the requested scope. Keep mandated wording, functionality, consent, warnings, accessibility, and recovery paths. If asked for a review, report findings without editing. If asked to build or fix, make the changes and verify them.
+- Identify the user's goal, what they must know before acting, and what confirms the outcome. Inspect the current screen and a neighboring flow. For new work, start with the brief and target platform.
+- **P1.9 Familiar flows.** Study a working example of the same task when available. Borrow the useful relationship, not the look: a checkout keeps the final total beside the purchase action. Don't claim to have inspected a reference you haven't seen.
+- For a review, report findings without editing. For a build or fix, implement and verify within scope. Reuse the project's design system and applicable platform or component guidance.
+- Treat the checks below as design constraints and acceptance criteria. For an audit, track each as verified, needs a fix, not applicable, or unverified. Source searches for hardcoded metrics, status flags, generic labels, arbitrary style values, nested dialogs, and animation delays give leads, not verdicts. Check the actual data path and rendered behavior.
 
-## Ten checks
+## Trust the information
 
-Use each applicable check as a design constraint before building, then as an acceptance check on the finished flow. In reviews, identify what the user might miss, misread, or hit by mistake.
+- **P2.9 Real numbers.** Trace counts, ratings, stock, percentages, and progress to real inputs. Keep sample figures out of shipped screens. Unknown isn't zero. Omit unavailable metrics or explain the gap; use indeterminate progress when the total is unknown.
+- **P2.3 Real presence.** Show live, online, or syncing indicators only while supported by current state. A scheduled event gets a time. If updates stop, don't keep advertising freshness.
+- **P3.1 Real photos.** Don't pass off a drawing or gradient as a missing product photo. Use actual imagery, a neutral fallback, or omit the slot. Keep intentional illustration where it's the content.
 
-1. **Remove decorative colored left borders.** Don't stripe every card or row to make similar items look different. Group with alignment, spacing, or the product's existing separators. Keep meaningful focus, selection, and data cues; never rely on color alone to convey state.
+## Words, decisions, and feedback
 
-2. **Delete redundant text.** Remove prose that narrates the controls. `Account` plus a named account needs no “Choose the account you want to use.” Keep constraints and consequences that change a decision, next to the relevant field or action. Never trade a persistent label for a placeholder.
+- **P1.2 Remove repetition.** Cut subtitles that echo headings and hints that narrate controls. Keep persistent labels, non-obvious constraints, and consequences beside the decision. A placeholder isn't a label.
+- **P1.4 Plain copy.** Use short, direct sentences in the product's voice and the user's language. Read them aloud. Each should add a fact or help someone act.
+- **P3.7 Concrete claims.** Replace generic promises like “supercharge your workflow” with what people can actually do, such as “Export all receipts as one PDF.” This applies to landing pages too.
+- **P4.6 Customer vocabulary.** Translate internal codes and jargon into recognizable outcomes. Prefer “Waiting for Wi-Fi” over `NETWORK_PENDING`. Keep exact units, terms, and diagnostic details where the audience needs them.
+- **P2.6 Action labels.** Name the action and object. Use `Delete draft` rather than `Yes`, `OK`, or `Confirm`. Repeat the destructive verb at confirmation. Keep familiar dismissal labels like `Cancel`.
+- **P4.3 Useful errors.** Identify the failed operation, known cause, what was saved, and a viable next step. Mark the affected field. If the cause is unknown, don't invent one or offer a retry that cannot help. Preserve input and announce the error accessibly.
+- **P4.2 Proportionate feedback.** A visible state change usually confirms itself. Skip the success toast for a switch flip. Use additional feedback for off-screen outcomes, async completion, or undo. Don't hide important failures in transient messages.
+- **P3.6 Action hierarchy.** Emphasize at most one primary action per decision. Keep alternatives available but quieter. Split competing decisions into steps if needed. Reading and browsing don't require a primary button.
 
-3. **Never stack app-owned modals.** Put a small choice inline. For a deeper task, replace the current step or navigate to a new screen. A discard confirmation can replace the editor's contents without losing its draft. Back, Cancel, and dismissal must return to a predictable place with input, scroll, and focus intact.
+## Visual meaning
 
-4. **Write plain copy.** Name things as users know them. Use a specific verb and object when the outcome matters: `Upload files` instead of `Let's go`. Put ongoing status and errors where they can be noticed and announced. Say what failed, what was saved, and what the user can do when known. Preserve the product's voice and language.
+- **P3.4 Color.** Use consistent semantic colors for state, actions, and categories. Give category systems a key when needed. Never rely on color alone. Preserve brand expression; don't assign arbitrary hues for variety.
+- **P1.6 Badges.** Emphasize exceptions such as `Delayed`. Leave routine states plain or omit them. If status comparison is the task, retain the status column. Filter controls and selected values aren't status badges.
+- **P1.1 Edge stripes.** Remove decorative colored left borders on rows and cards. Preserve meaningful selection indicators, focus outlines, and data cues.
+- **P2.1 Surface effects.** Avoid unmotivated glows, gradients, and colored shadows on text, controls, and panels. Keep intentional brand treatments and cues that communicate depth or state.
+- **P4.7 Background patterns.** Remove ornamental grids and dot fields. Keep functional grids on plots, maps, and editing canvases.
+- **P3.8 Boundaries.** Group with alignment and space first, dividers second. Prefer a single enclosing border over boxes inside boxes. Keep controls, focus, and contrast legible.
+- **P2.4 Heading labels.** Drop the small uppercase line above a heading when it just repeats the section. Keep real context such as a breadcrumb or account name.
+- **P4.9 Ordering.** Number sequences, instructions, or rankings, not unrelated features or benefits.
+- **P2.8 Ornaments.** Remove decorative symbols from labels and separators. Keep meaningful notation, punctuation, and writing-system characters.
+- **P4.5 Direction.** Don't append arrows to ordinary actions. Keep directional cues for actual navigation, disclosure, or external destinations. Respect reading direction.
+- **P2.2 Icons.** Use the product's icon family, consistent sizing and stroke weight, or text alone. Don't substitute emoji for controls. Leave user content and reactions intact.
+- **P3.2 AI actions.** Say what the feature does, such as `Summarize notes`. Don't use sparkles or a magic wand as shorthand for AI.
 
-5. **Critique the rendered result, then subtract again.** Look away, then look back. What draws the eye first? Does it help the task? Try removing the strongest competing element. A greeting, aggregate metrics, and booking-source notes may distract from finding today's arrivals; those same metrics may be the point of a reporting screen. Keep the change only if the task gets easier without losing information people need.
+## Consistency across screens
 
-6. **Reserve badges for exceptions.** If every shipment says `On time`, a delay is hard to spot. Emphasize `Delayed`; leave normal states unaccented. Where comparing status is the task, keep a plain status column. Filter controls and selected values are not status badges.
+- **P4.1 Shared structure.** Compare adjacent screens side by side. Keep headers, row rhythm, button treatment, and label casing consistent. Correct drift in the shared primitive rather than patching each instance.
+- **P2.10 Controls.** Find the existing component before building another. Equivalent choices with the same constraints should use the same control and behavior.
+- **P2.7 Typography.** Use a small set of existing text roles. Avoid one-off font sizes. Build hierarchy with weight and spacing too, without preventing system text scaling.
+- **P3.9 Width.** Share content widths and gutters within each layout family. Allow genuine exceptions such as a wide editor or a narrow reading column.
+- **P3.10 Alignment.** Check edges, text baselines, icon alignment, and repeated padding against shared spacing tokens. Check both ends of a row and all breakpoints.
+- **P4.10 Corners.** Use consistent radii for equivalent controls. Where rounded surfaces nest, keep curves concentric: inner radius is approximately the outer radius minus the inset, never below zero. Clip media, not focus rings.
+- **P3.3 Formatting.** Use shared locale-aware formatters for dates, times, currencies, quantities, units, and precision. The same value should read consistently in a list and its detail view.
+- **P4.4 Numeric columns.** Right-align comparable amounts, line up decimals and totals, and use tabular figures when available. Identifiers and phone numbers aren't quantities.
 
-7. **Prevent unexpected layout shifts.** Reserve the right space for late media, fonts, data, and feedback. Keep the target under the user's finger or pointer as updates arrive. Preserve the reading position on refresh. Allow intended reflow for zoom, long translations, and larger text; never clip content to fake stability.
+## Interaction and transitions
 
-8. **Make the whole single-action row work.** Include its label, padding, and trailing area in one semantic link, button, or choice. Provide one accessible name, one focus stop, and visible interaction feedback. If a row also has a switch, menu, or other action, give each control a separate, non-overlapping target. Never nest interactive controls or let a secondary tap also open the row. Don't turn static data or destructive actions into surprise hit areas.
+- **P1.3 One modal layer.** Use inline choices, change steps in the current dialog, or navigate to another screen. Don't stack app-owned sheets or dialogs. Back, Cancel, and dismissal must preserve draft, scroll, and focus unless the user explicitly discards them.
+- **P1.8 Row targets.** Make the whole single-action row, including padding, one semantic link, button, or choice with one accessible name and focus stop. Give secondary controls separate targets. Never nest controls, trigger two actions on one tap, or make a row a surprise destructive action.
+- **P3.5 Input feedback.** Give actionable rows a clear hover treatment and appropriate pointer cursor, visible keyboard focus, and pressed feedback on touch. Don't suggest static rows are actionable or require hover to discover an action.
+- **P2.5 Scrolling.** Prefer native scroll behavior and indicators. Avoid competing scroll regions and accidental horizontal overflow. Keep custom scrollbars discoverable and usable without covering content. Make intentional overflow, such as a wide table, reachable by keyboard and touch.
+- **P1.7 Stability.** Reserve space for media, font changes, data, and feedback. Keep targets still as content arrives and preserve reading position on refresh. Allow reflow for zoom, translations, and larger text; never clip content to fake stability.
+- **P1.10 Loading.** Reuse one skeleton per content type matching the final geometry at the current width. Don't flash a grid, empty notice, then rows. Show empty only after a successful empty result. Preserve usable content on refresh when safe, distinguish failure from empty, and announce loading once. Skip skeletons for instant work.
+- **P4.8 Motion.** Show usable content immediately. Don't stagger fades or scroll reveals that delay reading or interaction. Use motion to explain changes or continuity and honor browser and OS reduced-motion preferences.
 
-9. **Study real flows before inventing one.** Compare a working product screen, supplied reference, or platform example that solves the same task. Borrow the useful relationship, not its look: a checkout puts the final total beside the commitment, even if the form above changes. If no reference is available, rely on platform conventions; don't claim to have inspected an app you haven't seen.
+## Verify and finish
 
-10. **Use one truthful loading layout.** When a skeleton helps, match the final content's structure at the current width. An inbox loads as message rows, not a grid, then an empty notice, then bars. Show empty only after a successful empty result. Keep usable content during refresh when safe, distinguish failure from empty, and expose loading status once to assistive technology. Don't add a skeleton to an instant operation.
+**P1.5 Subtract twice.** Remove misleading data first, then unnecessary copy and decoration. Resolve inconsistencies and interaction problems. Inspect the result again: what draws attention first, and what would break if it disappeared? Keep useful density. Stop when removing more would cost comprehension, identity, or control.
 
-## Verify on the target surface
+Compare the same content and state before and after a change. Check supported themes, slow loading, empty, failure, retry, cancellation, and success where relevant. Exercise the primary path with realistic data in a safe environment. Run the project's relevant checks.
 
-Inspect the rendered result, not just the code. For a redesign, compare the same content and state before and after. Exercise the primary path, cancellation, and relevant slow, empty, error, retry, and success states with realistic data. Use a safe test environment for consequential actions.
+- **Desktop web:** Check wide and reflow widths, zoom, long labels, and delayed media. Use pointer and keyboard separately. Follow Tab order, activation, Escape, and focus return. Preserve link behavior, including opening in a new tab.
+- **Mobile web:** Also check narrow screens and touch without hover. Tap row padding and secondary controls separately. Open the keyboard, reach the last field and action, and go Back. Check browser chrome, safe areas, orientation changes, and overflow.
+- **Mobile apps:** Use the target OS's controls, navigation, and touch target guidance. On a simulator or device, check enlarged text, screen reader names and actions, keyboard and safe-area insets, platform Back or swipe dismissal, and background/resume with an unfinished task.
 
-- **Desktop web:** Check a wide window and the point where the layout reflows. Use pointer and keyboard separately. Follow Tab order, visible focus, activation, Escape, and focus return. Check zoom and long labels. Preserve real link behavior, including opening in a new tab.
-- **Mobile web:** Also test a narrow viewport and touch without hover. Tap row padding and secondary controls separately. Open the software keyboard, scroll to the last field and action, and go Back. Check browser chrome, safe areas, orientation changes, and unintended horizontal scrolling.
-- **Mobile apps:** Use the target OS's navigation, controls, and touch target guidance, including in cross-platform frameworks. On a simulator or device, check enlarged system text, screen reader names and actions, keyboard and safe-area insets, platform Back or swipe dismissal, and returning from the background with an unfinished task.
+A responsive site needs both web passes. A desktop resize doesn't verify a software keyboard or touch. Never claim a visual or behavioral pass from source alone. If only a screenshot is available, separate visible findings from untested behavior.
 
-A responsive website needs both web passes. A desktop resize alone doesn't verify touch, a software keyboard, or native navigation. If only a screenshot, mockup, or source is available, distinguish visible issues from behavior that still needs testing.
+Lead reviews with the highest-impact findings: location, problem, user consequence, smallest fix. For implementation, summarize changes, important intentional exceptions, checks performed, and any unverified surfaces. Don't recite the checklist.
 
-## Finish
-
-Repeat the subtraction pass after fixes. Stop when the task, necessary context, and consequences are clear and further removal would cost comprehension or control. Don't manufacture findings or a redesign to satisfy a checklist.
-
-For reviews, lead with the highest-impact findings: **where → observable problem → user consequence → smallest fix**. For implementations, summarize what changed, what you exercised, and any unverified surfaces. Don't recite all ten rules.
-
-Adapted from @gkurttech's *How to unslop your UI, Part 1*.
+Source key: `Ppart.item` follows @gkurttech's *How to unslop your UI* [1](https://x.com/gkurttech/status/2136014514784989589), [2](https://x.com/gkurttech/status/2136422260567314558), [3](https://x.com/gkurttech/status/2137095387035128179), [4](https://x.com/gkurttech/status/2137453999968153607). Coverage cross-checked against [0x-70da's audit](https://github.com/0x-70da/agent-skills/tree/09cfa49b2b24129a8fdbb2f738e04d12a24a91ba/skills/unslop-ui). When maintaining this skill, check new examples against existing rules, preserve source IDs, and merge refinements instead of duplicating them.
