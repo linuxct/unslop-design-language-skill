@@ -2,90 +2,72 @@
 
 This is my personal adaptation of @gkurttech’s *How to unslop your UI* video series on X. It also incorporates some details from [0x-70da’s `unslop-ui` skill](https://github.com/0x-70da/agent-skills/tree/main/skills/unslop-ui).
 
-I wanted agents to apply the [40 design checks](skills/unslop-ui/SKILL.md) **from the first UI request**, without a slash command or a separate cleanup pass. The installer adds them to the agent’s startup instructions. They cover desktop web, mobile web, and mobile apps without prescribing a visual style.
+The [40 design checks](skills/unslop-ui/SKILL.md) apply from the first UI request, not just during a cleanup pass. They cover desktop web, mobile web, and mobile apps without prescribing a visual style.
 
 ## Install
 
-You need Node.js (tested with Node 22). No `npm install` is required. Choose **global** for all your projects or **project** for just one. Start a **new session** after installing.
+With Node.js and npm installed, run the command for your agent. No manual clone needed.
 
-### Install directly from GitHub without cloning
-
-On macOS or Linux, paste this into Bash or Zsh. It downloads the current `main` branch into a temporary directory, runs the installer for **OpenCode**, then removes the download.
+### Claude Code
 
 ```sh
-(
-  set -e
-  dir=$(mktemp -d)
-  trap 'rm -rf -- "$dir"' EXIT
-  curl -fsSL https://github.com/linuxct/unslop-design-language-skill/archive/refs/heads/main.tar.gz -o "$dir/skill.tar.gz"
-  tar -xzf "$dir/skill.tar.gz" -C "$dir" --strip-components=1
-  node "$dir/install.mjs" --global opencode
-)
+npx skills add linuxct/unslop-design-language-skill --skill unslop-ui -g -a claude-code
 ```
 
-- For other agents, change `opencode` on the `node` line. For example, use `--global omp claude codex` for all three.
-- For one project, run the block from that project's root and omit `--global`.
-- Add `--dry-run` to the `node` line to preview which files would change.
+### OpenCode
 
-On Windows, or to inspect the installer before running it, [download the ZIP](https://github.com/linuxct/unslop-design-language-skill/archive/refs/heads/main.zip), extract it, and open a terminal in the folder containing `install.mjs`.
+```sh
+npx skills add linuxct/unslop-design-language-skill --skill unslop-ui -g -a opencode
+```
 
-### Install globally from a local copy
+### Codex
 
-Run the command for your agent from the folder containing `install.mjs`.
+```sh
+npx skills add linuxct/unslop-design-language-skill --skill unslop-ui -g -a codex
+```
 
-| Agent | Command |
+### Pi and Oh My Pi
+
+```sh
+npx skills add linuxct/unslop-design-language-skill --skill unslop-ui -g -a pi
+```
+
+Oh My Pi reads the same `~/.agents/skills/` directory as Pi. Use `-a pi`, not `-a omp`.
+
+### Other agents
+
+| Agent | Global install |
 | --- | --- |
-| OpenCode | `node install.mjs --global opencode` |
-| Oh My Pi | `node install.mjs --global omp` |
-| Pi | `node install.mjs --global pi` |
-| Claude Code | `node install.mjs --global claude` |
-| Codex | `node install.mjs --global codex` |
-| Gemini CLI | `node install.mjs --global gemini` |
+| Gemini CLI | `npx skills add linuxct/unslop-design-language-skill --skill unslop-ui -g -a gemini-cli` |
+| Cursor | `npx skills add linuxct/unslop-design-language-skill --skill unslop-ui -g -a cursor` |
+| GitHub Copilot | `npx skills add linuxct/unslop-design-language-skill --skill unslop-ui -g -a github-copilot` |
 
-For OpenCode, the default global file is `~/.config/opencode/AGENTS.md`. If you set `XDG_CONFIG_HOME`, the installer uses `$XDG_CONFIG_HOME/opencode/` instead.
-
-You can install for several agents at once:
+For [other supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), replace the name after `-a`. You can also install for several agents at once:
 
 ```sh
-node install.mjs --global omp claude codex
+npx skills add linuxct/unslop-design-language-skill --skill unslop-ui -g -a claude-code codex opencode pi
 ```
 
-### Install for one project
-
-Run the installer **from the root of the project you want to configure**, without `--global`. For example, to use OpenCode in that project only:
-
-```sh
-node ~/Dev/unslop-design-language-skill/install.mjs opencode
-```
-
-Adjust the path to your copy of this repository. For another agent, replace `opencode` with `omp`, `pi`, `claude`, `codex`, or `gemini`. These additional targets are project-only:
-
-| Tool | Command |
-| --- | --- |
-| Cursor | `node ~/Dev/unslop-design-language-skill/install.mjs cursor` |
-| GitHub Copilot | `node ~/Dev/unslop-design-language-skill/install.mjs copilot` |
-| Any agent that reads `AGENTS.md` | `node ~/Dev/unslop-design-language-skill/install.mjs agents` |
-
-OpenCode, Codex, and Pi normally share the project's `AGENTS.md`. Removing the rules from a shared file affects every agent that reads it.
-
-### Other harnesses
-
-Run this from the root of this repository:
-
-```sh
-node install.mjs --print
-```
-
-Paste the output into your tool's **persistent instructions** or **always-on rules**, not a chat message. This method doesn't edit any files. To update or remove the rules, edit the pasted text in that tool.
+`-g` installs across projects. For a single project, run the command from its root without `-g`. Start a new session after installing.
 
 ## Update or remove
 
-The installer copies the rules. To update, rerun the GitHub block above, or refresh your local copy and repeat the original install command. Only the marked section is replaced; surrounding instructions are preserved.
+- Update: `npx skills update unslop-ui -g`
+- Remove: `npx skills remove unslop-ui -g`
 
-To uninstall, add `--remove` to your original command, keeping the same scope and agent names. For example, to remove the global OpenCode rules:
+## Do I need to invoke it?
+
+No. The skill tells agents to use it for ordinary UI work. The agent still decides when to load it.
+
+<details>
+<summary>Optional: load all 40 checks at startup instead</summary>
+
+The Skills CLI installs a discoverable skill. If you want the full rules in every session without relying on skill selection, [download the ZIP](https://github.com/linuxct/unslop-design-language-skill/archive/refs/heads/main.zip), extract it, and run the standalone installer from the extracted folder:
 
 ```sh
-node install.mjs --global --remove opencode
+node install.mjs --global omp claude codex opencode pi
 ```
 
-Start a new session after updating or removing the rules.
+Choose only the agents you use. This installer uses its own names (`omp` for Oh My Pi, `claude` for Claude Code). Run `node install.mjs --help` for all targets. Use `--dry-run` to preview changes or `--remove` to remove its rules. These startup instructions are separate from the Skills CLI installation.
+
+</details>
