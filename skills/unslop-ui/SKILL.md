@@ -1,11 +1,13 @@
 ---
 name: unslop-ui
-description: Design, implement, or review UI for desktop web, mobile web, and native or cross-platform mobile apps. Use when building screens or flows, simplifying a cluttered interface, removing AI-generated UI slop, or auditing copy, hierarchy, interaction, and loading states. Preserves the product’s visual language.
+description: Required for every UI task on desktop web, mobile web, and native or cross-platform apps. Apply before designing, building, changing, or reviewing any page, screen, component, layout, interaction, or interface copy, including new features and small fixes. Skip tasks with no UI impact.
 ---
 
-# Unslop UI
+# UI design requirements
 
-Make it easier to tell what matters, what will happen next, and what just happened. Keep the product recognizable. A dense trading table and an illustrated storybook can both pass.
+These are standing requirements for desktop web, mobile web, and mobile apps. Apply them automatically from the first design decision through implementation and review, including follow-up changes. Never wait for a cleanup request or a command. For mixed tasks, apply them only to the UI. Skip them entirely for work with no UI impact.
+
+Make it easy to tell what matters, what will happen next, and what just happened. Keep the product recognizable. A dense trading table and an illustrated storybook can both pass.
 
 ## Start with the task
 
@@ -15,7 +17,7 @@ Make it easier to tell what matters, what will happen next, and what just happen
 
 ## Ten checks
 
-Apply each relevant check to the actual flow. For each failure, identify what the user might miss, misread, or hit by mistake. Fix that problem before adding decoration.
+Use each applicable check as a design constraint before building, then as an acceptance check on the finished flow. In reviews, identify what the user might miss, misread, or hit by mistake.
 
 1. **Remove decorative colored left borders.** Don't stripe every card or row to make similar items look different. Group with alignment, spacing, or the product's existing separators. Keep meaningful focus, selection, and data cues; never rely on color alone to convey state.
 
